@@ -1,23 +1,29 @@
-import { Anchor, Award } from 'lucide-react'
+import { Award, Pi, Trophy } from 'lucide-react'
 import { DOCENTES } from '../data'
 import { useReveal } from '../useReveal'
+
+const ICONOS_MATERIA = { matematica: Pi, educacionFisica: Trophy }
 
 const TOTAL_ANIOS = DOCENTES.reduce((suma, d) => suma + d.anios, 0)
 
 function Docente({ docente, indice }) {
   const ref = useReveal()
+  const IconoMateria = ICONOS_MATERIA[docente.icono]
   return (
     <article ref={ref} className="docente reveal" style={{ transitionDelay: `${indice * 0.15}s` }}>
       <div className={`docente-foto ${docente.clase}`}>
         <img src={docente.foto} alt={`Prof. ${docente.nombre} ${docente.apellido}`} />
-        <span className="docente-medalla">
-          <Anchor size={24} strokeWidth={2.2} />
+        <span className="docente-medalla" title={docente.materia}>
+          <IconoMateria size={24} strokeWidth={2.2} />
         </span>
       </div>
       <p className="docente-prof">Prof.</p>
       <h3 className="docente-nombre">
         {docente.nombre} <strong>{docente.apellido}</strong>
       </h3>
+      <p className="docente-materia">
+        <IconoMateria size={16} strokeWidth={2.4} /> {docente.materia}
+      </p>
 
       <div className="docente-servicio">
         <span className="docente-servicio-numero">{docente.anios}</span>

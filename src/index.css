@@ -234,8 +234,14 @@ img { display: block; max-width: 100%; }
 .docente-prof { margin-top: 24px; font-weight: 700; letter-spacing: .35em; text-transform: uppercase; color: var(--francia); font-size: .9rem; }
 .docente-nombre { margin-top: 6px; font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 500; color: var(--marino); }
 .docente-nombre strong { font-weight: 900; }
+.docente-materia {
+  margin-top: 10px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px; border-radius: 999px;
+  font-size: .82rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--blanco); background: linear-gradient(135deg, var(--francia), var(--marino));
+}
 .docente-servicio {
-  margin: 20px auto 0; display: inline-flex; align-items: center; gap: 14px;
+  margin: 16px auto 0; width: fit-content; display: flex; align-items: center; gap: 14px;
   padding: 10px 22px 10px 12px; border-radius: 999px;
   background: linear-gradient(135deg, rgba(31,79,193,.1), rgba(111,156,240,.12));
   border: 1px solid rgba(31,79,193,.25);
@@ -413,8 +419,15 @@ img { display: block; max-width: 100%; }
   background: rgba(31,79,193,.07); border: 1px dashed rgba(31,79,193,.35);
   display: flex; flex-direction: column; gap: 4px;
 }
-.pase-pasajeros-nombres { font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.15rem; }
-.pase-pasajeros-nombres em { font-family: 'Great Vibes', cursive; font-style: normal; font-size: 1.6em; color: var(--francia); padding: 0 4px; line-height: 0; }
+.pase-pasajeros-lista { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+.pase-pasajero { display: flex; flex-direction: column; gap: 2px; }
+.pase-pasajero + .pase-pasajero { border-left: 1px dashed rgba(31,79,193,.35); padding-left: 14px; }
+.pase-pasajeros-nombres { font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.1rem; }
+.pase-pasajero small { font-size: .85rem; font-weight: 600; color: var(--francia); }
+@media (max-width: 520px) {
+  .pase-pasajeros-lista { grid-template-columns: 1fr; }
+  .pase-pasajero + .pase-pasajero { border-left: none; padding-left: 0; border-top: 1px dashed rgba(31,79,193,.35); padding-top: 10px; }
+}
 
 .pase-botones { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
 .btn-pase {

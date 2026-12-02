@@ -1,5 +1,5 @@
 import { Anchor, CalendarPlus, MapPin, Navigation, School, Ship } from 'lucide-react'
-import { EVENTO } from '../data'
+import { DOCENTES, EVENTO } from '../data'
 import { useReveal } from '../useReveal'
 
 const linkCalendario =
@@ -67,9 +67,16 @@ export default function Detalles() {
 
           <div className="pase-pasajeros">
             <span className="pase-dato-etiqueta">Homenajeados</span>
-            <span className="pase-pasajeros-nombres">
-              Prof. Alejandro García <em>&amp;</em> Prof. Juan Villalba
-            </span>
+            <div className="pase-pasajeros-lista">
+              {DOCENTES.map((d) => (
+                <span key={d.apellido} className="pase-pasajero">
+                  <span className="pase-pasajeros-nombres">
+                    Prof. {d.nombre} {d.apellido}
+                  </span>
+                  <small>{d.materia}</small>
+                </span>
+              ))}
+            </div>
           </div>
 
           <div className="pase-botones">

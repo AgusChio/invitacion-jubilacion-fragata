@@ -19,20 +19,24 @@ export const DOCENTES = [
     apellido: 'García',
     foto: asset('AlejandroGarcia.jpeg'),
     clase: 'alejandro',
+    materia: 'Matemática',
+    icono: 'matematica',
     anios: 19,
     trayectoria: 'en la Fragata Libertad',
     mensaje:
-      'Gracias por cada clase, cada consejo y cada día de vocación. Tu huella queda para siempre en las aulas de la Fragata.',
+      'Gracias por enseñarnos que todo problema tiene solución y por cada clase dada con paciencia y vocación. Tu huella queda para siempre en las aulas de la Fragata.',
   },
   {
     nombre: 'Juan',
     apellido: 'Villalba',
     foto: asset('JuanVillalba.jpeg'),
     clase: 'juan',
+    materia: 'Educación Física',
+    icono: 'educacionFisica',
     anios: 35,
     trayectoria: 'desde junio de 1991',
     mensaje:
-      'Gracias por tu compromiso, tu paciencia y tu cariño con generaciones de alumnos. ¡Te ganaste el mejor de los descansos!',
+      'Gracias por enseñarnos a trabajar en equipo, a no rendirnos nunca y a dejar todo en la cancha. ¡Te ganaste el mejor de los descansos!',
   },
 ]
 
