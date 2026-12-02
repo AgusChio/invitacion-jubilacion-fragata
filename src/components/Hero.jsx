@@ -31,7 +31,9 @@ export default function Hero() {
         </div>
 
         <div className="hero-fecha">
-          <span className="hero-fecha-dia">{EVENTO.diaTexto}</span>
+          <span className="hero-fecha-dia">
+            {EVENTO.diaTexto} · {EVENTO.hora}
+          </span>
           <span className="hero-fecha-lugar">Colegio {EVENTO.colegio} · {EVENTO.localidad}</span>
         </div>
 

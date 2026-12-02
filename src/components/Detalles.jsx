@@ -1,11 +1,11 @@
-import { Anchor, CalendarPlus, MapPin, Navigation, School, Ship } from 'lucide-react'
+import { CalendarPlus, Clock, MapPin, Navigation, School, Ship } from 'lucide-react'
 import { DOCENTES, EVENTO } from '../data'
 import { useReveal } from '../useReveal'
 
 const linkCalendario =
   'https://calendar.google.com/calendar/render?action=TEMPLATE' +
   '&text=' + encodeURIComponent('Fiesta de Jubilación · Prof. Villalba y Prof. García') +
-  '&dates=20261211/20261212' +
+  '&dates=20261211T230000Z/20261212T030000Z' +
   '&details=' + encodeURIComponent('Homenaje y despedida en el Colegio Fragata Libertad.') +
   '&location=' + encodeURIComponent(`Colegio Fragata Libertad, ${EVENTO.direccion}, ${EVENTO.localidad}`)
 
@@ -39,7 +39,9 @@ export default function Detalles() {
           <p className="pase-talon-numero">11</p>
           <p className="pase-talon-mes">Diciembre</p>
           <p className="pase-talon-anio">2026</p>
-          <Anchor className="pase-talon-ancla" size={22} strokeWidth={1.8} />
+          <p className="pase-talon-hora">
+            <Clock size={18} strokeWidth={2.2} /> {EVENTO.hora}
+          </p>
         </div>
 
         <div className="pase-corte" aria-hidden="true" />

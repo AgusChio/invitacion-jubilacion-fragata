@@ -1,5 +1,5 @@
 import { Music, Sailboat } from 'lucide-react'
-import { CANCION, LOGO } from '../data'
+import { CANCION, EVENTO, LOGO } from '../data'
 
 export default function Bienvenida({ abierta, onAbrir }) {
   return (
@@ -12,6 +12,9 @@ export default function Bienvenida({ abierta, onAbrir }) {
         <h1 className="bienvenida-titulo">Fiesta de Jubilación</h1>
         <p className="bienvenida-nombres">
           Prof. Juan Villalba <em>&amp;</em> Prof. Alejandro García
+        </p>
+        <p className="bienvenida-fecha">
+          {EVENTO.diaTexto} · {EVENTO.hora}
         </p>
 
         <button className="btn btn-fiesta bienvenida-boton" onClick={() => onAbrir(true)}>
