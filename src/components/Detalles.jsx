@@ -1,4 +1,4 @@
-import { CalendarDays, CalendarPlus, MapPin, School } from 'lucide-react'
+import { Anchor, CalendarPlus, MapPin, Navigation, School, Ship } from 'lucide-react'
 import { EVENTO } from '../data'
 import { useReveal } from '../useReveal'
 
@@ -9,38 +9,78 @@ const linkCalendario =
   '&details=' + encodeURIComponent('Homenaje y despedida en el Colegio Fragata Libertad.') +
   '&location=' + encodeURIComponent(`Colegio Fragata Libertad, ${EVENTO.direccion}, ${EVENTO.localidad}`)
 
+const linkComoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${EVENTO.lat},${EVENTO.lng}`
+
+function Dato({ icono: Icono, etiqueta, titulo, detalle }) {
+  return (
+    <div className="pase-dato">
+      <span className="pase-dato-icono">
+        <Icono size={22} strokeWidth={1.9} />
+      </span>
+      <div>
+        <p className="pase-dato-etiqueta">{etiqueta}</p>
+        <p className="pase-dato-titulo">{titulo}</p>
+        <p className="pase-dato-detalle">{detalle}</p>
+      </div>
+    </div>
+  )
+}
+
 export default function Detalles() {
   const ref = useReveal()
   return (
-    <section className="seccion seccion-oscura">
-      <div ref={ref} className="reveal">
-        <p className="seccion-pre">Agendá la fecha</p>
-        <h2 className="seccion-titulo">¿Cuándo y dónde?</h2>
+    <section className="seccion seccion-oscura detalles">
+      <p className="seccion-pre">Agendá la fecha</p>
+      <h2 className="seccion-titulo">¿Cuándo y dónde?</h2>
 
-        <div className="tarjetas">
-          <div className="tarjeta">
-            <span className="tarjeta-icono"><CalendarDays size={30} strokeWidth={1.8} /></span>
-            <h3>Fecha</h3>
-            <p className="tarjeta-grande">Viernes 11</p>
-            <p>de diciembre de 2026</p>
-          </div>
-          <div className="tarjeta">
-            <span className="tarjeta-icono"><School size={30} strokeWidth={1.8} /></span>
-            <h3>Lugar</h3>
-            <p className="tarjeta-grande">Colegio {EVENTO.colegio}</p>
-            <p>{EVENTO.escuela}</p>
-          </div>
-          <div className="tarjeta">
-            <span className="tarjeta-icono"><MapPin size={30} strokeWidth={1.8} /></span>
-            <h3>Dirección</h3>
-            <p className="tarjeta-grande">Conscripto Zabala S/N</p>
-            <p>B° 40 Viviendas · {EVENTO.localidad}</p>
-          </div>
+      <div ref={ref} className="pase reveal">
+        <div className="pase-talon">
+          <p className="pase-talon-dia">Viernes</p>
+          <p className="pase-talon-numero">11</p>
+          <p className="pase-talon-mes">Diciembre</p>
+          <p className="pase-talon-anio">2026</p>
+          <Anchor className="pase-talon-ancla" size={22} strokeWidth={1.8} />
         </div>
 
-        <a className="btn btn-fiesta" href={linkCalendario} target="_blank" rel="noopener noreferrer">
-          <CalendarPlus size={20} strokeWidth={2.2} /> Agendar en mi calendario
-        </a>
+        <div className="pase-corte" aria-hidden="true" />
+
+        <div className="pase-cuerpo">
+          <div className="pase-encabezado">
+            <Ship size={20} strokeWidth={2} />
+            <span>Pase de abordar · Fiesta de Jubilación</span>
+          </div>
+
+          <div className="pase-datos">
+            <Dato
+              icono={School}
+              etiqueta="Lugar"
+              titulo={`Colegio ${EVENTO.colegio}`}
+              detalle={EVENTO.escuela}
+            />
+            <Dato
+              icono={MapPin}
+              etiqueta="Dirección"
+              titulo="Conscripto Zabala S/N"
+              detalle={`B° 40 Viviendas · ${EVENTO.localidad}`}
+            />
+          </div>
+
+          <div className="pase-pasajeros">
+            <span className="pase-dato-etiqueta">Homenajeados</span>
+            <span className="pase-pasajeros-nombres">
+              Prof. Alejandro García <em>&amp;</em> Prof. Juan Villalba
+            </span>
+          </div>
+
+          <div className="pase-botones">
+            <a className="btn btn-pase" href={linkCalendario} target="_blank" rel="noopener noreferrer">
+              <CalendarPlus size={19} strokeWidth={2.2} /> Agendar
+            </a>
+            <a className="btn btn-pase-borde" href={linkComoLlegar} target="_blank" rel="noopener noreferrer">
+              <Navigation size={19} strokeWidth={2.2} /> Cómo llegar
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   )
