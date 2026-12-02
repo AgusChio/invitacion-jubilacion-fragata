@@ -19,6 +19,8 @@ export const DOCENTES = [
     apellido: 'García',
     foto: asset('AlejandroGarcia.jpeg'),
     clase: 'alejandro',
+    anios: 19,
+    trayectoria: 'en la Fragata Libertad',
     mensaje:
       'Gracias por cada clase, cada consejo y cada día de vocación. Tu huella queda para siempre en las aulas de la Fragata.',
   },
@@ -27,10 +29,18 @@ export const DOCENTES = [
     apellido: 'Villalba',
     foto: asset('JuanVillalba.jpeg'),
     clase: 'juan',
+    anios: 35,
+    trayectoria: 'desde junio de 1991',
     mensaje:
       'Gracias por tu compromiso, tu paciencia y tu cariño con generaciones de alumnos. ¡Te ganaste el mejor de los descansos!',
   },
 ]
+
+export const CANCION = {
+  videoId: 'lDFuHhflHsw',
+  titulo: 'Gracias a la vida',
+  artista: 'Mercedes Sosa',
+}
 
 export const FRASES = [
   'Un buen maestro no se jubila, deja huellas para siempre.',

@@ -234,6 +234,34 @@ img { display: block; max-width: 100%; }
 .docente-prof { margin-top: 24px; font-weight: 700; letter-spacing: .35em; text-transform: uppercase; color: var(--francia); font-size: .9rem; }
 .docente-nombre { margin-top: 6px; font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 500; color: var(--marino); }
 .docente-nombre strong { font-weight: 900; }
+.docente-servicio {
+  margin: 20px auto 0; display: inline-flex; align-items: center; gap: 14px;
+  padding: 10px 22px 10px 12px; border-radius: 999px;
+  background: linear-gradient(135deg, rgba(31,79,193,.1), rgba(111,156,240,.12));
+  border: 1px solid rgba(31,79,193,.25);
+}
+.docente-servicio-numero {
+  width: 62px; height: 62px; border-radius: 50%; flex: none;
+  display: grid; place-items: center;
+  font-family: 'Cinzel', serif; font-weight: 900; font-size: 1.75rem; color: var(--blanco);
+  background: linear-gradient(145deg, var(--francia), var(--marino));
+  box-shadow: 0 8px 18px rgba(31,79,193,.35), inset 0 0 0 3px rgba(255,255,255,.25);
+}
+.docente-servicio-texto { display: flex; flex-direction: column; text-align: left; font-size: .9rem; color: #4a5680; line-height: 1.3; }
+.docente-servicio-texto strong {
+  font-family: 'Cinzel', serif; font-weight: 900; font-size: 1.05rem; color: var(--marino);
+}
+
+.total-servicio {
+  margin: 28px auto 0; display: inline-flex; align-items: center; gap: 12px;
+  padding: 14px 26px; border-radius: 999px;
+  background: var(--marino); color: var(--blanco);
+  box-shadow: 0 14px 30px rgba(11,29,74,.25);
+  font-size: clamp(.95rem, 2vw, 1.1rem);
+}
+.total-servicio svg { color: var(--dorado); flex: none; }
+.total-servicio strong { font-family: 'Cinzel', serif; font-weight: 900; color: var(--dorado); font-size: 1.15em; }
+
 .docente-mensaje { margin-top: 16px; font-size: 1.05rem; line-height: 1.65; color: #4a5680; }
 
 /* ---------- Frase ---------- */
@@ -443,7 +471,93 @@ img { display: block; max-width: 100%; }
 .final-logo { width: 110px; height: 110px; margin: 44px auto 0; border-radius: 50%; object-fit: cover; box-shadow: 0 0 40px rgba(111,156,240,.5); }
 .final-firma { margin-top: 18px; font-size: .9rem; letter-spacing: .5px; color: var(--plata-osc); }
 
+/* ---------- Bienvenida ---------- */
+.bienvenida {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center; padding: 24px; text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(31,79,193,.7), transparent 60%),
+    linear-gradient(180deg, var(--marino), var(--marino-osc));
+  transition: opacity .8s ease, visibility .8s ease, transform .8s ease;
+}
+.bienvenida.cerrada { opacity: 0; visibility: hidden; transform: scale(1.06); pointer-events: none; }
+.bienvenida-contenido { max-width: 640px; animation: aparecer 1s ease both; }
+.bienvenida-logo {
+  width: clamp(130px, 30vw, 180px); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; overflow: hidden;
+  box-shadow: 0 0 0 6px rgba(217,222,232,.25), 0 0 60px rgba(111,156,240,.7);
+  animation: flotar 5s ease-in-out infinite;
+}
+.bienvenida-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.035); }
+.bienvenida-pre {
+  margin-top: 28px; font-size: .85rem; font-weight: 700; letter-spacing: .35em; text-transform: uppercase; color: #a9c4ff;
+}
+.bienvenida-titulo {
+  margin-top: 8px; font-family: 'Great Vibes', cursive; font-weight: 400;
+  font-size: clamp(3.6rem, 12vw, 6.5rem); line-height: 1.05;
+  text-shadow: 0 0 30px rgba(111,156,240,.6);
+}
+.bienvenida-nombres { margin-top: 8px; font-family: 'Cinzel', serif; font-weight: 700; font-size: clamp(1.05rem, 3vw, 1.4rem); }
+.bienvenida-nombres em { font-family: 'Great Vibes', cursive; font-style: normal; font-size: 1.5em; color: var(--celeste); padding: 0 6px; }
+.bienvenida-boton { margin-top: 34px; font-size: 1.15rem; padding: 18px 38px; animation: latido 2.2s ease-in-out infinite; }
+@keyframes latido { 0%,100% { box-shadow: 0 0 0 0 rgba(255,255,255,.45); } 50% { box-shadow: 0 0 0 16px rgba(255,255,255,0); } }
+.bienvenida-musica {
+  margin-top: 18px; display: flex; align-items: center; gap: 8px; justify-content: center;
+  font-size: .92rem; color: #c9d6f5;
+}
+.bienvenida-sin-musica {
+  display: block; margin: 14px auto 0; background: none; border: none; cursor: pointer;
+  font-family: 'Montserrat', sans-serif; font-size: .85rem; color: var(--plata-osc);
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.bienvenida-sin-musica:hover { color: var(--plata); }
+
+/* ---------- Reproductor ---------- */
+.musica-yt {
+  position: fixed; left: 0; bottom: 0; width: 200px; height: 200px;
+  opacity: 0; pointer-events: none; z-index: -1;
+}
+.reproductor {
+  position: fixed; right: 20px; bottom: 20px; z-index: 60;
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 8px 8px 10px; border-radius: 999px;
+  background: rgba(6,17,46,.82); border: 1px solid rgba(217,222,232,.3);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px rgba(0,0,0,.45);
+  color: var(--blanco);
+  opacity: 0; transform: translateY(30px); pointer-events: none;
+  transition: opacity .6s ease .4s, transform .6s ease .4s;
+}
+.reproductor.visible { opacity: 1; transform: none; pointer-events: auto; }
+.reproductor-disco {
+  width: 42px; height: 42px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; color: var(--plata);
+  background: radial-gradient(circle, #1f2c55 30%, #0b1330 70%);
+  border: 1px solid rgba(217,222,232,.25);
+}
+.reproductor-disco svg { animation: girar 3.5s linear infinite; animation-play-state: paused; }
+.reproductor.sonando .reproductor-disco svg { animation-play-state: running; }
+.reproductor-textos { display: flex; flex-direction: column; line-height: 1.2; padding-right: 2px; }
+.reproductor-textos strong { font-size: .9rem; font-weight: 700; }
+.reproductor-textos small { font-size: .75rem; color: #a9c4ff; }
+.reproductor-ondas { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
+.reproductor-ondas i { width: 3px; height: 4px; border-radius: 2px; background: var(--celeste); transition: height .3s; }
+.reproductor.sonando .reproductor-ondas i { animation: onda 1s ease-in-out infinite; }
+.reproductor.sonando .reproductor-ondas i:nth-child(2) { animation-delay: .2s; }
+.reproductor.sonando .reproductor-ondas i:nth-child(3) { animation-delay: .4s; }
+.reproductor.sonando .reproductor-ondas i:nth-child(4) { animation-delay: .1s; }
+@keyframes onda { 0%,100% { height: 4px; } 50% { height: 18px; } }
+.reproductor-boton {
+  width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer; flex: none;
+  display: grid; place-items: center;
+  color: var(--marino); background: linear-gradient(135deg, #ffffff, var(--plata));
+  transition: transform .2s;
+}
+.reproductor-boton:hover { transform: scale(1.08); }
+
 @media (max-width: 600px) {
+  .reproductor { right: 12px; bottom: 12px; left: 12px; justify-content: space-between; }
+  .reproductor-textos { flex: 1; }
+  .docente-servicio { padding-right: 16px; }
   .hero { padding-bottom: 170px; }
   .hero-scroll { display: none; }
   .hero-nombres { flex-direction: column; gap: 0; }
