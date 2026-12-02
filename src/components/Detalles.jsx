@@ -1,4 +1,5 @@
-import { CalendarPlus, Clock, MapPin, Navigation, School, Ship } from 'lucide-react'
+import { CalendarPlus, MapPin, Navigation, School, Ship } from 'lucide-react'
+import Horario from './Horario'
 import { DOCENTES, EVENTO } from '../data'
 import { useReveal } from '../useReveal'
 
@@ -39,9 +40,9 @@ export default function Detalles() {
           <p className="pase-talon-numero">11</p>
           <p className="pase-talon-mes">Diciembre</p>
           <p className="pase-talon-anio">2026</p>
-          <p className="pase-talon-hora">
-            <Clock size={18} strokeWidth={2.2} /> {EVENTO.hora}
-          </p>
+          <div className="pase-talon-hora">
+            <Horario variante="claro" />
+          </div>
         </div>
 
         <div className="pase-corte" aria-hidden="true" />

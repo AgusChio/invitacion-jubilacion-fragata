@@ -5,7 +5,7 @@ export const LOGO = asset('logofragata.jpeg')
 export const EVENTO = {
   fecha: new Date('2026-12-11T20:00:00-03:00'),
   diaTexto: 'Viernes 11 de diciembre',
-  hora: '20 hs',
+  hora: '20:00',
   escuela: 'Escuela de Comercio N° 5012',
   colegio: 'Fragata Libertad',
   direccion: 'Calle Conscripto Zabala S/N · Barrio 40 Viviendas',

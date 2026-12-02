@@ -1,6 +1,7 @@
 import { MapPin, PartyPopper } from 'lucide-react'
 import Countdown from './Countdown'
 import Globos from './Globos'
+import Horario from './Horario'
 import Olas from './Olas'
 import { EVENTO, LOGO } from '../data'
 import { explosion } from '../confeti'
@@ -31,9 +32,8 @@ export default function Hero() {
         </div>
 
         <div className="hero-fecha">
-          <span className="hero-fecha-dia">
-            {EVENTO.diaTexto} · {EVENTO.hora}
-          </span>
+          <span className="hero-fecha-dia">{EVENTO.diaTexto}</span>
+          <Horario variante="oscuro" />
           <span className="hero-fecha-lugar">Colegio {EVENTO.colegio} · {EVENTO.localidad}</span>
         </div>
 

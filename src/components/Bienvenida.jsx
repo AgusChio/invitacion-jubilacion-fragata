@@ -1,5 +1,6 @@
 import { Music, Sailboat } from 'lucide-react'
 import { CANCION, EVENTO, LOGO } from '../data'
+import Horario from './Horario'
 
 export default function Bienvenida({ abierta, onAbrir }) {
   return (
@@ -13,9 +14,8 @@ export default function Bienvenida({ abierta, onAbrir }) {
         <p className="bienvenida-nombres">
           Prof. Juan Villalba <em>&amp;</em> Prof. Alejandro García
         </p>
-        <p className="bienvenida-fecha">
-          {EVENTO.diaTexto} · {EVENTO.hora}
-        </p>
+        <p className="bienvenida-fecha">{EVENTO.diaTexto}</p>
+        <Horario variante="oscuro" />
 
         <button className="btn btn-fiesta bienvenida-boton" onClick={() => onAbrir(true)}>
           <Sailboat size={22} strokeWidth={2} /> Abrir invitación
