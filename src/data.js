@@ -15,18 +15,6 @@ export const EVENTO = {
 
 export const DOCENTES = [
   {
-    nombre: 'Alejandro',
-    apellido: 'García',
-    foto: asset('AlejandroGarcia.jpeg'),
-    clase: 'alejandro',
-    materia: 'Matemática',
-    icono: 'matematica',
-    anios: 19,
-    trayectoria: 'en la Fragata Libertad',
-    mensaje:
-      'Gracias por enseñarnos que todo problema tiene solución y por cada clase dada con paciencia y vocación. Tu huella queda para siempre en las aulas de la Fragata.',
-  },
-  {
     nombre: 'Juan',
     apellido: 'Villalba',
     foto: asset('JuanVillalba.jpeg'),
@@ -37,6 +25,18 @@ export const DOCENTES = [
     trayectoria: 'desde junio de 1991',
     mensaje:
       'Gracias por enseñarnos a trabajar en equipo, a no rendirnos nunca y a dejar todo en la cancha. ¡Te ganaste el mejor de los descansos!',
+  },
+  {
+    nombre: 'Alejandro',
+    apellido: 'García',
+    foto: asset('AlejandroGarcia.jpeg'),
+    clase: 'alejandro',
+    materia: 'Matemática',
+    icono: 'matematica',
+    anios: 19,
+    trayectoria: 'en la Fragata Libertad',
+    mensaje:
+      'Gracias por enseñarnos que todo problema tiene solución y por cada clase dada con paciencia y vocación. Tu huella queda para siempre en las aulas de la Fragata.',
   },
 ]
 

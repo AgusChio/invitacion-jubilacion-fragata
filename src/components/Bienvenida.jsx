@@ -11,7 +11,7 @@ export default function Bienvenida({ abierta, onAbrir }) {
         <p className="bienvenida-pre">Tenés una invitación especial</p>
         <h1 className="bienvenida-titulo">Fiesta de Jubilación</h1>
         <p className="bienvenida-nombres">
-          Prof. Alejandro García <em>&amp;</em> Prof. Juan Villalba
+          Prof. Juan Villalba <em>&amp;</em> Prof. Alejandro García
         </p>
 
         <button className="btn btn-fiesta bienvenida-boton" onClick={() => onAbrir(true)}>

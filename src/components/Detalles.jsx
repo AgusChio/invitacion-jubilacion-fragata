@@ -4,7 +4,7 @@ import { useReveal } from '../useReveal'
 
 const linkCalendario =
   'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-  '&text=' + encodeURIComponent('Fiesta de Jubilación · Prof. García y Prof. Villalba') +
+  '&text=' + encodeURIComponent('Fiesta de Jubilación · Prof. Villalba y Prof. García') +
   '&dates=20261211/20261212' +
   '&details=' + encodeURIComponent('Homenaje y despedida en el Colegio Fragata Libertad.') +
   '&location=' + encodeURIComponent(`Colegio Fragata Libertad, ${EVENTO.direccion}, ${EVENTO.localidad}`)

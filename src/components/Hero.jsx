@@ -25,9 +25,9 @@ export default function Hero() {
         </h1>
 
         <div className="hero-nombres">
-          <span>Prof. Alejandro García</span>
-          <span className="hero-y">&amp;</span>
           <span>Prof. Juan Villalba</span>
+          <span className="hero-y">&amp;</span>
+          <span>Prof. Alejandro García</span>
         </div>
 
         <div className="hero-fecha">
