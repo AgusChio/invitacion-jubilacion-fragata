@@ -4,7 +4,7 @@ import Homenajeados from './components/Homenajeados'
 import Frase from './components/Frase'
 import Detalles from './components/Detalles'
 import Ubicacion from './components/Ubicacion'
-import Compartir from './components/Compartir'
+import Cierre from './components/Cierre'
 import { lluviaDeConfeti } from './confeti'
 
 export default function App() {
@@ -20,7 +20,7 @@ export default function App() {
       <Frase />
       <Detalles />
       <Ubicacion />
-      <Compartir />
+      <Cierre />
     </>
   )
 }
